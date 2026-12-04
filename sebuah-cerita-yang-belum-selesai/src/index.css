@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f7f3eb;
+  --bg-2: #eee6d8;
+  --text: #382b25;
+  --text-2: #88776b;
+  --accent: #814c50;
+  --line: #d9ccba;
+  --progress: 0;
+  --reading-size: 18px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #1e1915;
+  --bg-2: #2a221d;
+  --text: #ede4d6;
+  --text-2: #a49382;
+  --accent: #d19ba0;
+  --line: #3d332c;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Lora, Georgia, serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: rgba(129, 76, 80, 0.2);
+}
+
+/* Teks bacaan */
+.prose-reading {
+  font-size: var(--reading-size);
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.prose-reading p {
+  margin: 0 0 1.35em;
+  text-align: left;
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+.prose-reading p:first-of-type::first-letter {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.9;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--accent);
+}
+
+.chapter-ornament {
+  color: var(--accent);
+  letter-spacing: 0.6em;
+  opacity: 0.7;
+}
+
+.focus-ring:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Sembunyikan scrollbar di area membaca mobile tanpa mengganggu fungsi */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
